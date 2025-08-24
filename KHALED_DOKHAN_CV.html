@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khaled Nabeel Dokhan - Senior Mobile App Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #e2e8f0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .cv-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #1a1a2e;
+            box-shadow: 0 0 100px rgba(138, 43, 226, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .cv-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8a2be2 0%, #00ffff 50%, #ff1493 100%);
+            z-index: 10;
+        }
+        
+        /* SIDEBAR STYLING */
+        .sidebar {
+            background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+            padding: 40px 30px;
+            position: relative;
+            border-right: 1px solid rgba(138, 43, 226, 0.3);
+            overflow-y: auto;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #8a2be2;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 
+                0 0 30px rgba(138, 43, 226, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: #00ffff;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.6),
+                inset 0 0 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .photo-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #8a2be2;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #8a2be2;
+            box-shadow: 
+                0 0 30px rgba(138, 43, 226, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .profile-section h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #8a2be2, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .profile-section h2 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #a0aec0;
+            margin-bottom: 25px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            padding: 12px 16px;
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .contact-item:hover::before {
+            left: 100%;
+        }
+        
+        .contact-item:hover {
+            background: rgba(138, 43, 226, 0.2);
+            border-color: #8a2be2;
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .contact-item a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-item a:hover {
+            color: #00ffff;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .sidebar-section h3 {
+            color: #00ffff;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .sidebar-section ul {
+            list-style: none;
+        }
+        
+        .sidebar-section li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .sidebar-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #8a2be2;
+            font-weight: bold;
+        }
+        
+        /* MAIN CONTENT STYLING */
+        .main-content {
+            padding: 40px 50px;
+            background: #1a1a2e;
+            overflow-y: auto;
+        }
+        
+        .section {
+            margin-bottom: 45px;
+            position: relative;
+        }
+        
+        .section h3 {
+            color: #00ffff;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .section h3::before {
+            content: '';
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(180deg, #8a2be2 0%, #00ffff 100%);
+            border-radius: 2px;
+        }
+        
+        .section h4 {
+            color: #e2e8f0;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+        
+        .section h5 {
+            color: #8a2be2;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .section p {
+            margin-bottom: 20px;
+            color: #cbd5e0;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        .experience-item {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: rgba(138, 43, 226, 0.05);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #8a2be2 0%, #00ffff 100%);
+        }
+        
+        .experience-item:hover {
+            background: rgba(138, 43, 226, 0.1);
+            border-color: rgba(138, 43, 226, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(138, 43, 226, 0.2);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .experience-title {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 1.2rem;
+        }
+        
+        .experience-company {
+            color: #8a2be2;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .experience-duration {
+            color: #00ffff;
+            font-size: 0.9rem;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .experience-description {
+            color: #cbd5e0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        .experience-description ul {
+            margin-top: 15px;
+        }
+        
+        .experience-description li {
+            margin-bottom: 10px;
+            padding-left: 0;
+            position: relative;
+        }
+        
+        .experience-description li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .project-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #00ffff 0%, #ff1493 100%);
+        }
+        
+        .project-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .project-type {
+            color: #00ffff;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .project-description {
+            color: #cbd5e0;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .project-tech {
+            color: #8a2be2;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .achievements {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(0, 255, 255, 0.2) 100%);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: #e2e8f0;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievements::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        .achievements h4 {
+            color: #00ffff;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .achievements ul {
+            list-style: none;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .achievements li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+            color: #cbd5e0;
+        }
+        
+        .achievements li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #8a2be2;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.3);
+            background: rgba(138, 43, 226, 0.05);
+            margin-top: 40px;
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+                max-width: 800px;
+                margin: 20px auto;
+                border-radius: 20px;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+            }
+            
+            .main-content {
+                padding: 30px 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .cv-container {
+                margin: 10px auto;
+                border-radius: 15px;
+            }
+            
+            .sidebar {
+                padding: 30px 20px;
+            }
+            
+            .main-content {
+                padding: 25px 20px;
+            }
+            
+            .section h3 {
+                font-size: 1.5rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                background: #f8f9fa !important;
+                color: #333 !important;
+                border: none;
+            }
+            .main-content {
+                background: white !important;
+                color: #333 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="sidebar">
+            <div class="profile-section">
+                <!-- Add your profile photo here -->
+                <img src="khaled-photo.jpg" alt="Khaled Nabeel Dokhan" class="profile-photo">
+                <!-- If you don't have a photo yet, uncomment the line below and comment the img above -->
+                <!-- <div class="photo-placeholder">👤</div> -->
+                
+                <h1>KHALED NABEEL DOKHAN</h1>
+                <h2>Senior Mobile App Developer</h2>
+            </div>
+            
+                         <div class="contact-info">
+                 <div class="contact-item">
+                     📧 <a href="mailto:k.dokhan98@gmail.com">k.dokhan98@gmail.com</a>
+                 </div>
+                 <div class="contact-item">
+                     📍 <span>Egypt, New Cairo</span>
+                 </div>
+                 <div class="contact-item">
+                     🔗 <a href="https://www.linkedin.com/in/khaled-dokhan/" target="_blank">LinkedIn</a>
+                 </div>
+                 <div class="contact-item">
+                     💻 <a href="https://github.com/kdokhanx98" target="_blank">GitHub</a>
+                 </div>
+                 <div class="contact-item">
+                     🚀 <a href="https://www.upwork.com/freelancers/~01e6bbfd45a03fb86c" target="_blank">Upwork</a>
+                 </div>
+             </div>
+            
+            <div class="sidebar-section">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li><strong>Mobile:</strong> Flutter/Dart, React Native, Java, Swift</li>
+                    <li><strong>Web:</strong> JavaScript, HTML, CSS, React</li>
+                    <li><strong>Desktop:</strong> Electron</li>
+                    <li><strong>State Management:</strong> Riverpod, GetX, Provider, Redux</li>
+                    <li><strong>Backend:</strong> Firebase, Supabase, AWS</li>
+                    <li><strong>Databases:</strong> MongoDB, Firebase, SQLite</li>
+                    <li><strong>Cloud:</strong> Auth, Firestore, Realtime DB, Storage</li>
+                    <li><strong>Analytics:</strong> PostHog, Firebase Analytics</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="section">
+                <h3>🎯 PROFESSIONAL SUMMARY</h3>
+                <p>Experienced <strong>Mobile App Developer</strong> with <strong>5+ years</strong> of expertise in building cross-platform and native mobile applications. Proven track record of developing and launching successful apps on app stores using Flutter, React Native, and native technologies. Specialized in full-stack mobile development with strong backend integration skills.</p>
+            </div>
+            
+
+            
+                         <div class="section">
+                 <h3>💼 WORK EXPERIENCE</h3>
+                 
+                 <div class="experience-item">
+                     <div class="experience-header">
+                         <div>
+                             <h4 class="experience-title">Freelance Mobile App Developer</h4>
+                             <h5 class="experience-company">Self-Employed (Upwork)</h5>
+                         </div>
+                         <span class="experience-duration">2019 - Present (5+ years)</span>
+                     </div>
+                     <div class="experience-description">
+                         <ul>
+                             <li>Successfully completed 20+ mobile app projects for clients worldwide</li>
+                             <li>Specialized in Flutter, React Native, and native Android/iOS development</li>
+                             <li>Delivered high-quality apps with modern UI/UX designs and robust backend integration</li>
+                             <li>Worked with diverse clients including startups, enterprises, and individual entrepreneurs</li>
+                             <li>Maintained 100% client satisfaction rate with on-time project delivery</li>
+                         </ul>
+                         <p><strong>Technologies:</strong> Flutter, React Native, Java, Swift, Firebase, AWS, Payment Gateways, Analytics</p>
+                     </div>
+                 </div>
+                 
+                 <div class="experience-item">
+                     <div class="experience-header">
+                         <div>
+                             <h4 class="experience-title">Flutter Mobile Developer</h4>
+                             <h5 class="experience-company">Geonode/Repocket</h5>
+                         </div>
+                         <span class="experience-duration">2022 - 2025 (3 years)</span>
+                     </div>
+                     <div class="experience-description">
+                         <ul>
+                             <li>Developed the Repocket app from scratch using Flutter framework for a proxy-selling company</li>
+                             <li>Successfully launched the app on app stores with full payment integration</li>
+                             <li>Built real-time communication features using SocketIO for live updates</li>
+                             <li>Integrated multiple payment gateways and subscription management</li>
+                             <li>Implemented analytics and user tracking with PostHog</li>
+                         </ul>
+                         <p><strong>Technologies:</strong> Flutter, Firebase, MongoDB, Payment Gateways, DIO, GetX, SocketIO, PostHog</p>
+                     </div>
+                 </div>
+                 
+                 <div class="experience-item">
+                     <div class="experience-header">
+                         <div>
+                             <h4 class="experience-title">Flutter Mobile Developer</h4>
+                             <h5 class="experience-company">Elithair</h5>
+                         </div>
+                         <span class="experience-duration">2022 - 2024 (2 years)</span>
+                     </div>
+                     <div class="experience-description">
+                         <ul>
+                             <li>Built the Elithair app from scratch using Flutter framework for a hair transplant company</li>
+                             <li>Successfully launched the app on both iOS and Android app stores</li>
+                             <li>Integrated CRM systems and business logic for appointment management</li>
+                             <li>Implemented Firebase services for backend functionality and real-time updates</li>
+                         </ul>
+                         <p><strong>Technologies:</strong> Flutter, CRM Integration, Firebase, FCM, Riverpod</p>
+                     </div>
+                 </div>
+             </div>
+            
+            <div class="section">
+                <h3>🚀 PROJECTS</h3>
+                
+                <div class="project-item">
+                    <h4 class="project-title">Chat App</h4>
+                    <div class="project-type">Native Android Application</div>
+                    <p class="project-description">Built with native Android Java using real-time Firebase services for secure user communication with phone number authentication.</p>
+                    <p class="project-tech"><strong>Technologies:</strong> Android Java, Firebase Realtime Database, Firebase Authentication</p>
+                </div>
+                
+                <div class="project-item">
+                    <h4 class="project-title">Elithair App</h4>
+                    <div class="project-type">Flutter Cross-Platform Application</div>
+                    <p class="project-description">Complete hair transplant clinic management application with appointment scheduling, patient management, and CRM integration.</p>
+                    <p class="project-tech"><strong>Status:</strong> Live on app stores with active users</p>
+                </div>
+                
+                <div class="project-item">
+                    <h4 class="project-title">Repocket App</h4>
+                    <div class="project-type">Flutter Cross-Platform Application</div>
+                    <p class="project-description">Proxy service management application with payment processing, subscription management, and real-time updates.</p>
+                    <p class="project-tech"><strong>Status:</strong> Successfully launched on app stores</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🎓 EDUCATION</h3>
+                <h4>Bachelor of Software Engineering</h4>
+                <h5>Islamic University of Gaza</h5>
+                <p><strong>Graduated:</strong> 2021</p>
+                <p><strong>Relevant Coursework:</strong> Software Development, Database Systems, Web Technologies, Mobile Development</p>
+                <p><strong>Final Project:</strong> Mobile application development using modern frameworks</p>
+            </div>
+            
+            <div class="achievements">
+                <h4>🌟 KEY ACHIEVEMENTS</h4>
+                <ul>
+                    <li>5+ years of successful mobile app development experience</li>
+                    <li>Multiple apps launched and running successfully on app stores</li>
+                    <li>Expertise in both native and cross-platform development</li>
+                    <li>Proven track record of building complex applications from scratch</li>
+                    <li>Strong backend integration skills with Firebase, AWS, and MongoDB</li>
+                    <li>Experience with payment systems and real-time communication features</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This CV showcases my mobile app development expertise and successful project deliveries. Available for freelance opportunities and full-time positions.</p>
+        </div>
+    </div>
+</body>
+</html>
